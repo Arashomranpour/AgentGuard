@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Arashomranpour/agentguard",
+  "title": "AgentGuard",
+  "description": "Permissions for AI agents: dry-run policy checks, explain decisions, audit log and approvals.",
+  "repository": {
+    "url": "https://github.com/Arashomranpour/AgentGuard",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "agentguard-policy",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "AGENTGUARD_POLICY",
+          "description": "Path to your AgentGuard policy file (.toml, .json or .yaml)",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        },
+        {
+          "name": "AGENTGUARD_DB",
+          "description": "Path to the AgentGuard database (audit log and approvals). Default: ~/.agentguard/guard.db",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}

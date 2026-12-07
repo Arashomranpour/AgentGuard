@@ -1,0 +1,68 @@
+# AgentGuard policy for a customer-support agent.
+# Precedence: deny > require_approval > allow. Anything not matched is denied.
+version = 1
+name = "support-agent"
+default = "deny"
+approval_ttl_seconds = 1800
+
+[roles]
+support = ["support-bot", "support-bot-*"]
+admin = ["ops-agent"]
+
+[[rules]]
+id = "read-knowledge-base"
+effect = "allow"
+agents = ["role:support", "role:admin"]
+actions = ["kb.search", "kb.read"]
+
+[[rules]]
+id = "read-customers"
+effect = "allow"
+agents = ["role:support"]
+actions = ["db.read"]
+resources = ["customers", "orders"]
+
+[[rules]]
+id = "no-sensitive-tables"
+effect = "deny"
+agents = ["*"]
+actions = ["db.*"]
+resources = ["payment_cards", "payroll", "*_secrets"]
+reason = "sensitive tables are off-limits to agents"
+
+[[rules]]
+id = "small-refunds"
+effect = "allow"
+agents = ["role:support"]
+actions = ["payments.refund"]
+when = [{ field = "args.amount", op = "lte", value = 50 }]
+rate_limit = { max = 3, per_seconds = 3600, per = "agent" }
+
+[[rules]]
+id = "large-refunds-need-a-human"
+effect = "require_approval"
+agents = ["role:support"]
+actions = ["payments.refund"]
+when = [{ field = "args.amount", op = "gt", value = 50 }]
+reason = "refunds over 50 EUR need a human"
+
+[[rules]]
+id = "email-customers"
+effect = "allow"
+agents = ["role:support"]
+actions = ["email.send"]
+when = [{ field = "args.to", op = "matches", value = "@(example\\.com|customers\\.example\\.org)$" }]
+
+[[rules]]
+id = "external-email-needs-approval"
+effect = "require_approval"
+agents = ["role:support"]
+actions = ["email.send"]
+when = [{ field = "args.to", op = "not_contains", value = "example.com" }]
+reason = "email to an external domain"
+
+[[rules]]
+id = "never-delete-accounts"
+effect = "deny"
+actions = ["account.delete"]
+reason = "account deletion is done by humans only"

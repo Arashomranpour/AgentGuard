@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentguard-policy"
+version = "0.1.0"
+description = "Permissions for AI agents: allow / deny / require human approval per tool call, with rate limits and a tamper-evident audit log. Python SDK + MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alex Omra" }]
+keywords = ["ai-agents", "security", "authorization", "rbac", "policy", "human-in-the-loop", "audit-log", "llm", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = ["mcp>=1.9,<2", "tomli>=2; python_version < '3.11'"]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "pyyaml>=6", "hypothesis>=6"]
+
+[project.scripts]
+agentguard-policy = "agentguard_policy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Arashomranpour/AgentGuard"
+Repository = "https://github.com/Arashomranpour/AgentGuard"
+Issues = "https://github.com/Arashomranpour/AgentGuard/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentguard_policy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
