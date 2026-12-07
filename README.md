@@ -1,8 +1,8 @@
 # AgentGuard
 
 [![CI](https://github.com/Arashomranpour/AgentGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/Arashomranpour/AgentGuard/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/agentguard-policy?cacheSeconds=3600)](https://pypi.org/project/agentguard-policy/)
-[![Python](https://img.shields.io/pypi/pyversions/agentguard-policy?cacheSeconds=3600)](https://pypi.org/project/agentguard-policy/)
+[![PyPI](https://img.shields.io/pypi/v/agentguard-policy?cacheSeconds=3600&label=pypi)](https://pypi.org/project/agentguard-policy/)
+[![Python](https://img.shields.io/pypi/pyversions/agentguard-policy?cacheSeconds=3600&label=python)](https://pypi.org/project/agentguard-policy/)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Arashomranpour%2Fagentguard-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Arashomranpour/agentguard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
