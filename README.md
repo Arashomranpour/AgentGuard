@@ -333,7 +333,7 @@ pytest -q          # 120 tests: unit, property-based (Hypothesis), multi-process
 ruff check . && ruff format --check .
 ```
 
-CI runs the suite on Linux, Windows and macOS with Python 3.10 to 3.14. Releases are published to PyPI with Trusted Publishing and to the MCP Registry with GitHub OIDC; no tokens are stored in the repository.
+CI runs the suite on Linux and Windows with Python 3.10 to 3.14. Releases are published to PyPI with Trusted Publishing and to the MCP Registry with GitHub OIDC; no tokens are stored in the repository.
 
 ## License
 

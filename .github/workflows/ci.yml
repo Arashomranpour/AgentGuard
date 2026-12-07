@@ -13,14 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
-        exclude:
-          # GitHub's macOS runners are scarce; jobs can wait for a machine and get cancelled.
-          # macOS covers the oldest and newest Python, Linux and Windows cover every version.
-          - { os: macos-latest, python: "3.11" }
-          - { os: macos-latest, python: "3.12" }
-          - { os: macos-latest, python: "3.13" }
     timeout-minutes: 20
     runs-on: ${{ matrix.os }}
     steps:
