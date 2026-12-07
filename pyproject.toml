@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentguard-policy"
-version = "0.1.0"
+version = "0.1.1"
 description = "Permissions for AI agents: allow / deny / require human approval per tool call, with rate limits and a tamper-evident audit log. Python SDK + MCP server."
 readme = "README.md"
 requires-python = ">=3.10"
